@@ -24,13 +24,13 @@ use DBError;
 use Exception;
 use MediaWiki\Extension\PluggableAuth\PluggableAuth;
 use MediaWiki\HookContainer\HookContainer;
-use MediaWiki\MediaWikiServices;
 use MediaWiki\Session\Session;
 use MediaWiki\Session\SessionManager;
 use MediaWiki\User\UserIdentity;
 use MediaWiki\User\UserNameUtils;
 use RequestContext;
 use User;
+use Wikimedia\Rdbms\ILoadBalancer;
 use WSOAuth\AuthenticationProvider\AuthProvider;
 use WSOAuth\AuthenticationProvider\FacebookAuth;
 use WSOAuth\AuthenticationProvider\MediaWikiAuth;
@@ -105,20 +105,24 @@ class WSOAuth extends PluggableAuth {
 	private $session;
 
 	private Config $mainConfig;
+	private ILoadBalancer $loadBalancer;
 
 	/**
 	 * WSOAuth constructor.
 	 *
 	 * @param Config $mainConfig
+	 * @param ILoadBalancer $loadBalancer
 	 * @param UserNameUtils $userNameUtils
 	 * @param HookContainer $hookContainer
 	 */
 	public function __construct(
 		Config $mainConfig,
+		ILoadBalancer $loadBalancer,
 		UserNameUtils $userNameUtils,
 		HookContainer $hookContainer
 	) {
 		$this->mainConfig = $mainConfig;
+		$this->loadBalancer = $loadBalancer;
 		$this->userNameUtils = $userNameUtils;
 		$this->hookContainer = $hookContainer;
 		$this->session = SessionManager::getGlobalSession();
@@ -371,7 +375,7 @@ class WSOAuth extends PluggableAuth {
 	 * @param string $remoteAccountName
 	 */
 	private function createMapping( int $localUserID, string $remoteAccountName ): void {
-		MediaWikiServices::getInstance()->getDBLoadBalancer()->getConnection( DB_PRIMARY )->insert(
+		$this->loadBalancer->getConnection( DB_PRIMARY )->insert(
 			self::MAPPING_TABLE_NAME,
 			[
 				'wsoauth_user' => $localUserID,
@@ -389,7 +393,7 @@ class WSOAuth extends PluggableAuth {
 	 * @return int The account ID, or 0 is no mapping exists
 	 */
 	private function getLocalAccountID( string $name ): int {
-		$results = MediaWikiServices::getInstance()->getDBLoadBalancer()->getConnection( DB_PRIMARY )->select(
+		$results = $this->loadBalancer->getConnection( DB_PRIMARY )->select(
 			self::MAPPING_TABLE_NAME,
 			[ 'wsoauth_user' ],
 			[ 'wsoauth_remote_name' => $name, 'wsoauth_provider_id' => $this->getConfigId() ],
@@ -468,12 +472,11 @@ class WSOAuth extends PluggableAuth {
 	 *
 	 * @return array
 	 */
-	public static function getAuthProviders(): array {
+	private function getAuthProviders(): array {
 		$auth_providers = self::DEFAULT_AUTH_PROVIDERS;
 
 		try {
-			MediaWikiServices::getInstance()->getHookContainer()
-				->run( "WSOAuthGetAuthProviders", [ &$auth_providers ] );
+			$this->hookContainer->run( 'WSOAuthGetAuthProviders', [ &$auth_providers ] );
 		} catch ( Exception $exception ) {
 		}
 
@@ -490,7 +493,7 @@ class WSOAuth extends PluggableAuth {
 	 * @throws UnknownAuthProviderException|InvalidAuthProviderClassException|ConfigException
 	 */
 	private function getAuthProvider( string $type, array $data ): AuthProvider {
-		$auth_providers = self::getAuthProviders();
+		$auth_providers = $this->getAuthProviders();
 
 		if ( !isset( $auth_providers[$type] ) ) {
 			$message = wfMessage( 'wsoauth-unknown-auth-provider-exception-message' )->params( $type )->parse();

@@ -69,6 +69,7 @@
 				"class": "\\WSOAuth\\WSOAuth",
 				"services": [
 					"MainConfig",
+					"DBLoadBalancer",
 					"UserNameUtils",
 					"HookContainer"
 				]
