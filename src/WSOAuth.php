@@ -51,6 +51,13 @@ class WSOAuth extends PluggableAuth {
 	public const WSOAUTH_OAUTH_REQUEST_SECRET_SESSION_KEY = 'WSOAuthOAuthRequestSecret';
 
 	public const UNIQUE_NAME_MAX_TRIES = 256;
+
+	/**
+	 * Query parameters an authentication provider sends the user back with: oauth_verifier and
+	 * oauth_token for OAuth 1.0a, code, state and error for OAuth 2.0.
+	 */
+	private const CALLBACK_PARAMETERS = [ 'oauth_verifier', 'oauth_token', 'code', 'state', 'error' ];
+
 	public const MAPPING_TABLE_NAME = 'wsoauth_multiauth_mappings';
 	public const DEFAULT_AUTH_PROVIDERS = [
 		"mediawiki" => MediaWikiAuth::class,
@@ -403,8 +410,22 @@ class WSOAuth extends PluggableAuth {
 	 * @return bool
 	 */
 	private function isContinuation(): bool {
-		return $this->session->exists( self::WSOAUTH_OAUTH_REQUEST_KEY_SESSION_KEY ) &&
-			$this->session->exists( self::WSOAUTH_OAUTH_REQUEST_SECRET_SESSION_KEY );
+		if ( !$this->session->exists( self::WSOAUTH_OAUTH_REQUEST_KEY_SESSION_KEY ) ||
+			!$this->session->exists( self::WSOAUTH_OAUTH_REQUEST_SECRET_SESSION_KEY ) ) {
+			return false;
+		}
+
+		$request = RequestContext::getMain()->getRequest();
+		foreach ( self::CALLBACK_PARAMETERS as $parameter ) {
+			if ( $request->getCheck( $parameter ) ) {
+				return true;
+			}
+		}
+
+		// The session holds a login the provider never sent the user back from, for example
+		// because they abandoned it on the provider's site. Start a new one.
+		$this->getLogger()->debug( 'No callback parameters found; starting a new login.' );
+		return false;
 	}
 
 	/**
