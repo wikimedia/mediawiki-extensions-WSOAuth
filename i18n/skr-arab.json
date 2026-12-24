@@ -1,0 +1,32 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"wsoauth-desc": "OAuth ورت تے تصدیق فراہم کرݨ کیتے PluggableAuth ایکسٹینشن کوں ودھیندا ہے۔",
+	"wsoauth-auth-providers-desc": "ہک ایرے جیندے وچ مرضی دے OAuth فراہم کنندیاں دی فہرست اونھاں دے کلاس ناں سمیت ہے۔",
+	"wsoauth-auto-populate-groups-desc": "ہک ایرے جیندے وچ MediaWiki گروپ ناواں دی فہرست ہے جیہڑے تصدیق تھیوݨ دے بعد ورتن آلے کوں آپے تفویض کیتے ونڄݨے ہن۔",
+	"wsoauth-authentication-failure": "تصدیق ناکام تھی ڳئی (کیا تساں ایں وکی کیتے مجاز او؟)۔",
+	"wsoauth-invalid-username": "OAuth فراہم کنندہ دا ݙتا ڳیا ورتن ناں درست کائنی ہے۔",
+	"wsoauth-unknown-auth-provider-class-exception-message": "OAuth فراہم کنندہ کلاس لوڈ کائنی تھئی یا لبھی کائنی",
+	"wsoauth-unknown-auth-provider-exception-message": "نامعلوم OAuth فراہم کنندہ ($1)",
+	"wsoauth-invalid-auth-provider-class-exception-message": "OAuth فراہم کنندہ کلاس AuthProvider لاڳو کائنی کریندی",
+	"wsoauth-initiate-login-failure": "OAuth فراہم کنندہ نال رابطہ شروع کائنی تھی سڳیا۔",
+	"wsoauth-migrate-users-by-username-desc": "آیا ورتن ناں دے حساب نال موجود کھاتیاں تے قبضے دی اجازت ݙتی ونڄے یا کائنی (صرف تدھاں ورتیا ویندا ہے جݙاں مخصوص تصدیقی فراہم کنندہ کیتے <code>migrateUsersByUsername</code> مقرر کائنی ہے)۔",
+	"wsoauth-not-configured-message": "ایں وکی کیتے دور دا داخلہ ترتیب کائنی ݙتا گیا۔ مہربانی کر تے ٻیا تصدیقی طریقہ آزماؤ۔",
+	"wsoauth-disallow-remote-only-accounts-desc": "آیا کھاتیاں کوں مقامی ہم منصب نہ ہووݨ دی اجازت ݙتی ونڄے یا کائنی (صرف تدھاں ورتیا ویندا ہے جݙاں مخصوص تصدیقی فراہم کنندہ کیتے <code>disallowRemoteOnlyAccounts</code> مقرر کائنی ہے)۔",
+	"wsoauth-already-logged-in-through-remote": "تساں پہلے توں دور دے یا منتقل کیتے ڳئے کھاتے راہیں داخل او۔ تساں ایں کھاتے نال دور دا کھاتہ کائنی جوڑ سڳدے۔ جے تساں ٻئے دور دے راہیں داخل تھیوݨا چاہندے او، تاں مہربانی کر تے باہر نکلو تے ٻئے کھاتے راہیں داخل تھیو۔",
+	"wsoauth-remote-only-accounts-disabled": "ایں وکی تے صرف دور دا داخلہ بند کر ݙتا گیا ہے۔ دور دا کھاتہ مقامی کھاتے نال جُڑیا ہووݨا چاہیدا ہے۔",
+	"wsoauth-special-page-content": "تساں داخل ہووݨ دے دوران [[Special:UserLogin]] توں دور دے وچ داخل تھی تے ایں کھاتے نال دور دا کھاتہ جوڑ سڳدے او۔ مستقبل وچ، ایں خاص صفحے توں اپݨے دور دے کھاتے سنبھالݨ ممکن تھیسی۔",
+	"wsoauth-prefs-manage-remote": "دور دے کھاتے:",
+	"wsoauth-missing-uri": "کوئی دور دا URI ترتیب کائنی ݙتا گیا۔",
+	"wsoauth-missing-client-id": "کوئی کلائنٹ شناخت ترتیب کائنی ݙتی ڳئی۔",
+	"wsoauth-missing-client-secret": "کوئی کلائنٹ راز ترتیب کائنی ݙتا گیا۔",
+	"wsoauth-manage-remotes": "دور دے کھاتے سنبھالو",
+	"wsoauth-use-real-name-as-username-desc": "آیا اصل ناں ورتن ناں دے طور تے ورتیا ونڄے (صرف تدھاں ورتیا ویندا ہے جݙاں مخصوص تصدیقی فراہم کنندہ کیتے <code>useRealNameAsUsername</code> مقرر کائنی ہے)۔",
+	"wsoauth-could-not-create-mapping": "نقشہ کائنی بݨ سڳیا۔",
+	"wsoauth-login-button-label-wikipedia": "وکیپیڈیا نال داخل تھیو",
+	"wsoauth-login-button-label-wikimedia": "وکی میڈیا نال داخل تھیو",
+	"wsoauth-login-button-label-facebook": "فیس بک نال داخل تھیو"
+}
